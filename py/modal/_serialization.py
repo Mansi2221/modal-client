@@ -547,7 +547,7 @@ def deserialize_params(serialized_params: bytes, function_def: api_pb2.Function,
             param_args, param_kwargs = deserialize(serialized_params, _client)
         except DeserializationError as original_exc:
             # Fallback in case of proto -> pickle downgrades of a parameter serialization format
-            # I.e. FunctionBindParams binding proto serialized params to a function defintion
+            # I.e. FunctionBindParams binding proto serialized params to a function definition
             # that now assumes pickled data according to class_parameter_info
             param_args = ()
             try:
@@ -563,7 +563,7 @@ def deserialize_params(serialized_params: bytes, function_def: api_pb2.Function,
             if not allows_pickle:
                 raise
             # Fallback in case of pickle -> proto upgrades of a parameter serialization format
-            # I.e. FunctionBindParams binding pickle serialized params to a function defintion
+            # I.e. FunctionBindParams binding pickle serialized params to a function definition
             # that now assumes proto data according to class_parameter_info
             try:
                 param_args, param_kwargs = deserialize(serialized_params, _client)
